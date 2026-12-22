@@ -57,9 +57,9 @@
             padding: 0;
             width: 100%;
             min-height: 100%;
-            background-color: #1A0407;
+            background-color: #2e0e15;
             font-family: 'Montserrat', sans-serif;
-            color: #3A2E2B;
+            color: #481b24;
         }
 
         /* Envelope scroll lock */
@@ -73,14 +73,6 @@
             overflow-y: auto !important;
             height: auto !important;
             touch-action: auto;
-        }
-
-        /* Textured, minimalist envelope landing */
-        .velvet-bg {
-            background:
-                radial-gradient(ellipse at 50% 42%, rgba(108, 76, 52, 0.28), transparent 58%),
-                radial-gradient(ellipse at 50% 110%, #090b10 0%, #131720 58%, #1a2028 100%);
-            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.48);
         }
 
         #envelope-screen {
@@ -99,15 +91,15 @@
 
         .envelope-container {
             position: relative;
-            width: min(88vw, 460px);
-            height: min(72vh, 590px);
-            min-height: 360px;
+            width: min(78vw, 350px);
+            height: min(72vh, 620px);
+            min-height: 0;
             margin: auto;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            perspective: 1600px;
+            perspective: 1450px;
         }
 
         .velvet-envelope {
@@ -116,144 +108,16 @@
             height: 100%;
             isolation: isolate;
             transform-style: preserve-3d;
-            background:
-                radial-gradient(ellipse at 50% 15%, rgba(255,255,255,0.12), transparent 48%),
-                radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.35), transparent 54%),
-                linear-gradient(145deg, #323944 0%, #1d232c 48%, #11161e 100%);
-            border-radius: 22px;
-            box-shadow: 0 36px 80px rgba(0,0,0,0.48), 0 12px 30px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(255,255,255,0.08);
-            border: 1px solid rgba(232,213,173,0.28);
+            background: #3b141d;
+            border-radius: 3px;
+            border: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            overflow: visible;
             cursor: default;
-            transition: transform 1.2s cubic-bezier(0.22,1,0.36,1), box-shadow 1.2s cubic-bezier(0.22,1,0.36,1);
         }
 
-        .velvet-envelope::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            background: repeating-linear-gradient(112deg, transparent 0 3px, rgba(255,255,255,0.012) 4px, transparent 5px 8px), radial-gradient(ellipse at 25% 35%, rgba(255,255,255,0.07), transparent 42%);
-            opacity: 0.72;
-        }
-
-        .envelope-top-flap {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 61%;
-            clip-path: polygon(0 0, 100% 0, 50% 58%);
-            background: radial-gradient(ellipse at 50% 4%, rgba(255,255,255,0.13), transparent 68%), linear-gradient(160deg, #3a424c, #222933 60%, #171d25);
-            transform-origin: top center;
-            transform-style: preserve-3d;
-            backface-visibility: hidden;
-            transition: transform 1.2s cubic-bezier(0.22,1,0.36,1), filter 1.2s ease;
-            z-index: 30;
-            filter: drop-shadow(0 12px 14px rgba(0,0,0,0.24));
-            pointer-events: none;
-        }
-
-        .envelope-pocket-left, .envelope-pocket-right { display: none; }
-
-        .envelope-pocket-bottom {
-            position: absolute;
-            inset: auto 0 0;
-            height: 62%;
-            clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
-            background: radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.34), transparent 62%), linear-gradient(145deg, #252c35, #171d25);
-            z-index: 22;
-            pointer-events: none;
-        }
-
-        .swan-wax-seal {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 88px;
-            height: 88px;
-            padding: 0;
-            background: radial-gradient(circle at 34% 28%, #fff1bd 0%, #e8c86b 28%, #bf9634 63%, #82631f 100%);
-            border-radius: 50%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.46), inset 0 2px 4px rgba(255,255,255,0.8), inset 0 -4px 8px rgba(0,0,0,0.4);
-            z-index: 40;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.45s ease, transform 0.8s cubic-bezier(0.22,1,0.36,1), filter 0.8s ease;
-            border: 1px solid rgba(255,255,255,0.62);
-            filter: drop-shadow(0 9px 13px rgba(0,0,0,0.32));
-            cursor: pointer;
-            appearance: none;
-            -webkit-appearance: none;
-            font: inherit;
-        }
-
-        .swan-wax-seal::after {
-            content: '';
-            position: absolute;
-            inset: 6px;
-            border: 1px solid rgba(115,85,10,0.46);
-            border-radius: 50%;
-        }
-
-        .inner-letter-preview {
-            position: absolute;
-            top: 8%;
-            width: 88%;
-            height: 80%;
-            background-color: #FAF5EE;
-            border-radius: 12px;
-            z-index: 10;
-            transition: transform 1.15s cubic-bezier(0.22,1,0.36,1), box-shadow 1.15s ease;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.24);
-            border: 1px solid rgba(212,175,55,0.7);
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .velvet-envelope.opened .envelope-top-flap {
-            transform: rotateX(-178deg);
-            z-index: 5;
-            filter: drop-shadow(0 18px 18px rgba(0,0,0,0.18));
-        }
-        .velvet-envelope.opened .swan-wax-seal {
-            opacity: 0;
-            transform: translate(-50%,-50%) scale(1.45) rotate(-18deg);
-            filter: blur(2px);
-            pointer-events: none;
-        }
-        .velvet-envelope.opened .inner-letter-preview {
-            transform: translateY(-20%) scale(1.025);
-            z-index: 25;
-            box-shadow: 0 24px 44px rgba(0,0,0,0.28);
-        }
-
-        @media (max-width: 480px) {
-            .envelope-container { height: min(68vh, 540px); min-height: 360px; }
-            .inner-letter-preview { padding: 18px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            #envelope-screen, .velvet-envelope, .envelope-top-flap, .swan-wax-seal, .inner-letter-preview { transition-duration: 0.01ms !important; }
-            .song-row { animation: none; }
-        }
-
-        .paper-card {
-            background-color: #FAF5EE;
-            background-image: radial-gradient(#E8DAC4 0.7px, transparent 0.7px);
-            background-size: 14px 14px;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 30px rgba(212,175,55,0.2);
-        }
         .script-font { font-family: 'Alex Brush', cursive; }
         .serif-font { font-family: 'Cormorant Garamond', serif; }
 
@@ -332,6 +196,431 @@
         }
 
         .glow-effect { animation: goldGlow 2.5s infinite; }
+
+        :root {
+            color-scheme: light;
+            --wine-deep: #2e0e15;
+            --wine-mid: #4a1922;
+            --wine-emboss: #713641;
+            --card-cream: #f3eadb;
+            --card-cream-light: #faf5ea;
+            --antique-gold: #c9a255;
+            --antique-gold-deep: #9e7b34;
+            --letterpress-ink: #481b24;
+        }
+
+        html, body {
+            background: var(--wine-deep);
+            color: var(--letterpress-ink);
+        }
+
+        .velvet-bg {
+            background: none;
+            box-shadow: none;
+        }
+
+        #envelope-screen {
+            background:
+                radial-gradient(ellipse at 50% 42%, rgba(111, 42, 55, .46), transparent 58%),
+                radial-gradient(ellipse at center, #4a1b25 0%, #38131c 60%, #2e0e15 100%);
+        }
+
+        #envelope-screen::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: .1;
+            mix-blend-mode: soft-light;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+        }
+
+        .envelope-container {
+            width: min(78vw, 350px);
+            height: min(72vh, 620px);
+            min-height: 0;
+            perspective: 1450px;
+        }
+
+        .velvet-envelope {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            isolation: isolate;
+            border: 0;
+            border-radius: 3px;
+            background: linear-gradient(160deg, #511d28, #3b141d 58%, #321018);
+            box-shadow: 0 34px 74px rgba(19, 3, 7, .46), 0 10px 22px rgba(28, 4, 10, .32);
+            transform-style: preserve-3d;
+        }
+
+        .envelope-ground-shadow {
+            position: absolute;
+            z-index: -1;
+            inset: auto 5% -22px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(17, 3, 7, .7);
+            filter: blur(18px);
+            transform: translateZ(-8px);
+            pointer-events: none;
+        }
+
+        .envelope-back-body {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: inherit;
+            background:
+                radial-gradient(ellipse at 50% 50%, rgba(118, 51, 63, .16), transparent 68%),
+                linear-gradient(150deg, #4b1a24, #351119 74%);
+            box-shadow: inset 0 0 36px rgba(20, 3, 8, .2);
+        }
+
+        .envelope-svg-defs {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .inner-letter-preview {
+            position: absolute;
+            top: 5%;
+            left: 8%;
+            width: 84%;
+            height: 90%;
+            z-index: 15;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 22px 14px;
+            border: 1px solid rgba(158, 123, 52, .28);
+            border-radius: 2px;
+            color: var(--letterpress-ink);
+            text-align: center;
+            background:
+                radial-gradient(circle at 14% 18%, rgba(118, 82, 56, .045) 0 .7px, transparent .9px),
+                radial-gradient(circle at 74% 65%, rgba(118, 82, 56, .04) 0 .7px, transparent .9px),
+                linear-gradient(145deg, var(--card-cream-light), var(--card-cream));
+            background-size: 17px 21px, 19px 23px, auto;
+            box-shadow: 0 18px 38px rgba(24, 4, 9, .32), inset 0 0 24px rgba(124, 86, 52, .06);
+            transform: translate3d(0, 0, 1px) scale(.97);
+            transition: transform 1050ms cubic-bezier(.18, .86, .2, 1), box-shadow 850ms ease;
+        }
+
+        .velvet-envelope.opened .inner-letter-preview {
+            z-index: 50;
+            transform: translate3d(0, -5px, 75px) scale(1.025);
+            box-shadow: 0 34px 58px rgba(20, 3, 7, .38), inset 0 0 24px rgba(124, 86, 52, .06);
+            transition-delay: 260ms;
+        }
+
+        .gatefold-door {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: 30;
+            width: 60%;
+            overflow: visible;
+            transform-style: preserve-3d;
+            backface-visibility: visible;
+            background: linear-gradient(145deg, #501d28, #3c141e 78%);
+            transition: transform 1250ms cubic-bezier(.2, .78, .18, 1), filter 900ms ease;
+            will-change: transform;
+        }
+
+        .gatefold-door::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .gatefold-left {
+            left: 0;
+            transform-origin: 0% 50%;
+            transform: translateZ(8px);
+            clip-path: url(#gatefold-left-cutwork);
+            box-shadow: inset -14px 0 20px rgba(23, 4, 9, .27), 7px 0 17px rgba(19, 3, 7, .18);
+        }
+        .gatefold-left::after {
+            background: linear-gradient(90deg, rgba(255, 219, 205, .025), transparent 30%, transparent 78%, rgba(24, 5, 10, .24));
+        }
+
+        .gatefold-right {
+            right: 0;
+            z-index: 31;
+            transform-origin: 100% 50%;
+            transform: translateZ(9px);
+            clip-path: url(#gatefold-right-cutwork);
+            background: linear-gradient(225deg, #481923, #351119 78%);
+            box-shadow: inset 14px 0 20px rgba(23, 4, 9, .27), -7px 0 17px rgba(19, 3, 7, .18);
+        }
+        .gatefold-right::after {
+            background: linear-gradient(270deg, rgba(255, 219, 205, .022), transparent 30%, transparent 78%, rgba(24, 5, 10, .28));
+        }
+
+        .gatefold-texture {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            opacity: .56;
+            pointer-events: none;
+            filter: drop-shadow(1px 1px 0 rgba(122, 63, 73, .22)) drop-shadow(-1px -1px 0 rgba(31, 8, 14, .2));
+        }
+
+        .gatefold-lace {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: .82;
+        }
+
+        .gatefold-lace path {
+            fill: none;
+            stroke: rgba(176, 111, 119, .55);
+            stroke-width: .9;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .gatefold-right .gatefold-lace { transform: scaleX(-1); }
+
+        .velvet-envelope.opened .gatefold-left {
+            transform: rotateY(-116deg) translateZ(5px);
+            filter: drop-shadow(-10px 7px 12px rgba(18, 3, 7, .22));
+        }
+
+        .velvet-envelope.opened .gatefold-right {
+            transform: rotateY(116deg) translateZ(5px);
+            filter: drop-shadow(10px 7px 12px rgba(18, 3, 7, .22));
+        }
+
+        .velvet-envelope.opened .gatefold-left,
+        .velvet-envelope.opened .gatefold-right { transition-delay: 80ms; }
+
+        .swan-wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 60;
+            display: flex;
+            width: 66px;
+            height: 66px;
+            padding: 0;
+            align-items: center;
+            justify-content: center;
+            color: #624a1f;
+            border: 0;
+            border-radius: 48% 52% 47% 53% / 53% 46% 54% 47%;
+            background: radial-gradient(circle at 34% 28%, #ddbb70 0%, #c9a255 42%, #9e7b34 100%);
+            box-shadow: 0 5px 10px rgba(20, 4, 8, .36), inset 0 2px 3px rgba(255, 237, 183, .38), inset 0 -4px 7px rgba(83, 58, 20, .36);
+            transform: translate(-50%, -50%) translateZ(26px);
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            transition: filter 250ms ease, opacity 380ms ease;
+        }
+
+        .swan-wax-seal::before {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border: 1px solid rgba(201, 162, 85, .58);
+            border-radius: 45% 55% 51% 49% / 50% 44% 56% 50%;
+            box-shadow: 0 2px 4px rgba(21, 4, 8, .28);
+            pointer-events: none;
+        }
+
+        .swan-wax-seal::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(89, 66, 29, .27);
+            border-radius: 46% 54% 48% 52%;
+            pointer-events: none;
+        }
+
+        .swan-wax-seal svg {
+            position: relative;
+            z-index: 1;
+            width: 28px;
+            height: 28px;
+            color: #745921;
+            filter: drop-shadow(0 1px rgba(255, 231, 171, .5));
+        }
+
+        .swan-wax-seal:hover { filter: brightness(1.06); }
+
+        .swan-wax-seal.fractured {
+            animation: seal-fracture 580ms cubic-bezier(.18, .72, .28, 1) forwards;
+        }
+
+        .swan-wax-seal.fractured::after {
+            border-color: transparent;
+            background:
+                linear-gradient(112deg, transparent 46%, rgba(82, 57, 20, .7) 47%, transparent 49%),
+                linear-gradient(28deg, transparent 53%, rgba(255, 232, 176, .78) 54%, transparent 56%),
+                linear-gradient(155deg, transparent 47%, rgba(82, 57, 20, .62) 48%, transparent 50%);
+        }
+
+        @keyframes seal-fracture {
+            22% { transform: translate(-50%, -50%) translateZ(26px) scale(1.07) rotate(-4deg); }
+            100% { transform: translate(-50%, -50%) translateZ(26px) scale(.72) rotate(7deg); opacity: 0; filter: blur(1.5px); }
+        }
+
+        .velvet-envelope.opened .swan-wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) translateZ(26px) scale(.72);
+            pointer-events: none;
+        }
+
+        #host-mode-toggle,
+        #music-toggle {
+            color: #d4b66f;
+            background: rgba(56, 17, 27, .82);
+            border-color: rgba(201, 162, 85, .3);
+            box-shadow: 0 4px 14px rgba(21, 4, 9, .18);
+            backdrop-filter: blur(8px);
+        }
+        #top-controls { z-index: 70; }
+
+        .paper-card {
+            isolation: isolate;
+            border: 1px solid rgba(158, 123, 52, .4);
+            border-radius: 4px;
+            color: var(--letterpress-ink);
+            background:
+                radial-gradient(circle at 18% 24%, rgba(118, 82, 56, .05) 0 .7px, transparent .9px),
+                radial-gradient(circle at 72% 68%, rgba(118, 82, 56, .04) 0 .7px, transparent .9px),
+                linear-gradient(145deg, var(--card-cream-light), var(--card-cream));
+            background-size: 17px 21px, 19px 23px, auto;
+            box-shadow: 0 24px 60px rgba(27, 6, 11, .28), inset 0 0 32px rgba(124, 86, 52, .045);
+        }
+
+        .paper-card::before { z-index: -1; }
+        .paper-card .text-stone-900,
+        .paper-card .text-stone-800,
+        .paper-card .text-stone-700 { color: #503a37; }
+        .paper-card .text-stone-600,
+        .paper-card .text-stone-500 { color: #725a53; }
+        .paper-card .text-stone-400 { color: #92796c; }
+        .paper-card .text-velvet-950,
+        .paper-card .text-velvet-900,
+        .paper-card .text-velvet-800,
+        .paper-card .text-velvet-700,
+        .paper-card .text-velvet-600 { color: var(--wine-mid); }
+        .paper-card .text-gold { color: var(--antique-gold-deep); }
+        .paper-card [class*="border-gold"] { border-color: rgba(158, 123, 52, .36); }
+        .paper-card [class*="border-stone"] { border-color: rgba(89, 54, 48, .16); }
+        .paper-card [class*="bg-white"] {
+            background-color: rgba(255, 255, 255, .48);
+            color: var(--letterpress-ink);
+        }
+        .paper-card .bg-velvet-50,
+        .paper-card .bg-velvet-100,
+        .paper-card .bg-stone-100,
+        .paper-card .bg-stone-200,
+        .paper-card [class*="bg-velvet-50"] { background-color: rgba(117, 52, 61, .07); }
+        .paper-card .bg-velvet-800,
+        .paper-card .bg-velvet-900 {
+            color: #f3eadb;
+            background: linear-gradient(145deg, #571f2a, #3a141d);
+        }
+        .paper-card .option-card {
+            color: var(--letterpress-ink);
+            border: 1px solid rgba(158, 123, 52, .28);
+            background: rgba(255, 255, 255, .45);
+            transition: border-color 240ms ease, background-color 240ms ease, transform 240ms ease;
+        }
+        .paper-card .option-card:hover { border-color: var(--antique-gold-deep); transform: translateY(-2px); }
+        .paper-card .option-card.selected {
+            border-color: rgba(158, 123, 52, .72);
+            background: rgba(201, 162, 85, .12);
+            box-shadow: inset 0 0 0 1px rgba(158, 123, 52, .08), 0 5px 15px rgba(70, 25, 34, .08);
+        }
+        .paper-card .option-card .text-stone-500 { color: #725a53; }
+        .paper-card .song-number { color: var(--wine-mid); }
+        .paper-card .song-input {
+            color: var(--letterpress-ink);
+            border-color: rgba(158, 123, 52, .34);
+            background: rgba(255, 255, 255, .64);
+        }
+        .paper-card .song-input:focus {
+            border-color: var(--antique-gold-deep);
+            background: #fffaf0;
+            box-shadow: 0 0 0 3px rgba(201, 162, 85, .14);
+        }
+        .paper-card .song-input::placeholder { color: #92796c; }
+        .paper-card .text-white { color: #f3eadb; }
+        .paper-card .bg-amber-100,
+        .paper-card .bg-emerald-100,
+        .paper-card .bg-rose-100 { background: rgba(201, 162, 85, .12); }
+        .paper-card .text-amber-800,
+        .paper-card .text-emerald-800,
+        .paper-card .text-rose-800 { color: var(--wine-mid); }
+        .paper-card .border-amber-300,
+        .paper-card .border-emerald-300,
+        .paper-card .border-rose-300 { border-color: rgba(158, 123, 52, .35); }
+        .paper-card h1,
+        .paper-card h2,
+        .paper-card h3 { color: var(--wine-mid); }
+
+        .audio-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            max-width: 260px;
+            margin: 10px auto 20px;
+            padding: 9px 14px;
+            border: 1px solid rgba(158, 123, 52, .3);
+            border-radius: 999px;
+            color: var(--wine-mid);
+            background: rgba(255, 255, 255, .38);
+        }
+        .audio-vinyl {
+            width: 22px;
+            height: 22px;
+            flex: 0 0 22px;
+            border: 1px solid rgba(158, 123, 52, .62);
+            border-radius: 50%;
+            background: radial-gradient(circle, #b7954c 0 2px, #f3eadb 3px 5px, #c9a255 6px 6.5px, #ead9b7 7px);
+            box-shadow: 0 0 8px rgba(158, 123, 52, .12);
+        }
+        .audio-wave { display: flex; align-items: center; gap: 3px; height: 20px; }
+        .audio-wave span { width: 2px; height: 5px; border-radius: 2px; background: var(--antique-gold-deep); opacity: .6; }
+        .audio-bar.is-playing .audio-vinyl { animation: vinyl-turn 5s linear infinite; }
+        .audio-bar.is-playing .audio-wave span { animation: wave-pulse 820ms ease-in-out infinite alternate; opacity: .95; }
+        .audio-wave span:nth-child(2n) { animation-delay: 150ms !important; }
+        .audio-wave span:nth-child(3n) { animation-delay: 310ms !important; }
+        @keyframes vinyl-turn { to { transform: rotate(360deg); } }
+        @keyframes wave-pulse { to { transform: scaleY(2.5); } }
+
+        #music-toggle:disabled { opacity: .62; cursor: not-allowed; }
+        #petals-canvas { opacity: .12; }
+
+        @media (max-width: 480px) {
+            .envelope-container { width: min(78vw, 350px); height: min(72vh, 620px); min-height: 0; }
+            .velvet-envelope { height: 100%; }
+            .swan-wax-seal { width: 60px; height: 60px; }
+            .inner-letter-preview { padding: 18px 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+            #petals-canvas { display: none; }
+        }
     </style>
 </head>
 <body class="envelope-active flex flex-col items-center justify-start min-h-screen relative">
@@ -340,43 +629,80 @@
     <canvas id="petals-canvas"></canvas>
 
     <!-- FLOATING TOP CONTROLS: MUSIC TOGGLE & HOST VIEW ACCESS -->
-    <div class="fixed top-4 right-4 z-50 flex items-center space-x-2">
+    <div id="top-controls" class="fixed top-4 right-4 z-50 flex items-center space-x-2">
         <button id="host-mode-toggle" onclick="toggleAdminView()" aria-label="Host View" class="px-3 h-11 rounded-full bg-velvet-900/90 text-gold border border-gold/50 backdrop-blur-md flex items-center justify-center shadow-xl transition-all active:scale-95 hover:scale-105 text-xs font-semibold">
             <i class="fa-solid fa-key me-1.5"></i> <span id="host-btn-label">Host View</span>
         </button>
-        <button id="music-toggle" onclick="toggleAudio()" aria-label="Toggle sound" class="w-11 h-11 rounded-full bg-velvet-900/90 text-gold border border-gold/50 backdrop-blur-md flex items-center justify-center shadow-xl transition-all active:scale-95 hover:scale-105">
+        <button id="music-toggle" onclick="toggleAudio()" aria-label="Toggle sound" aria-pressed="false" disabled class="w-11 h-11 rounded-full bg-velvet-900/90 text-gold border border-gold/50 backdrop-blur-md flex items-center justify-center shadow-xl transition-all active:scale-95 hover:scale-105">
             <i id="music-icon" class="fa-solid fa-volume-xmark text-sm"></i>
         </button>
     </div>
 
-    <!-- FULL SCREEN VELVET ENVELOPE LANDING PAGE -->
+    <!-- FULL SCREEN LETTERPRESS ENVELOPE LANDING PAGE -->
     <section id="envelope-screen" class="velvet-bg">
         <div class="envelope-container">
             <div id="envelope" class="velvet-envelope">
-                
-                <!-- Envelope Flaps -->
-                <div class="envelope-top-flap"></div>
-                <div class="envelope-pocket-left"></div>
-                <div class="envelope-pocket-right"></div>
-                <div class="envelope-pocket-bottom"></div>
+                <div class="envelope-ground-shadow" aria-hidden="true"></div>
+                <div class="envelope-back-body" aria-hidden="true"></div>
 
-                <!-- Inner Parchment Letter Peek -->
+                <svg class="envelope-svg-defs" aria-hidden="true" width="0" height="0">
+                    <defs>
+                        <clipPath id="gatefold-left-cutwork" clipPathUnits="objectBoundingBox">
+                            <path d="M0 0H1V.18C.86 .19 .86 .22 1 .23C.86 .24 .86 .27 1 .28C.86 .29 .86 .32 1 .33C.86 .34 .86 .37 1 .38C.86 .39 .86 .42 1 .43C.86 .44 .86 .47 1 .48C.86 .49 .86 .52 1 .53C.86 .54 .86 .57 1 .58C.86 .59 .86 .62 1 .63C.86 .64 .86 .67 1 .68C.86 .69 .86 .72 1 .73C.86 .74 .86 .77 1 .78C.86 .79 .86 .82 1 .83C.86 .84 .86 .87 1 .88C.86 .89 .86 .92 1 .93V1H0Z"/>
+                        </clipPath>
+                        <clipPath id="gatefold-right-cutwork" clipPathUnits="objectBoundingBox">
+                            <path transform="translate(1 0) scale(-1 1)" d="M0 0H1V.18C.86 .19 .86 .22 1 .23C.86 .24 .86 .27 1 .28C.86 .29 .86 .32 1 .33C.86 .34 .86 .37 1 .38C.86 .39 .86 .42 1 .43C.86 .44 .86 .47 1 .48C.86 .49 .86 .52 1 .53C.86 .54 .86 .57 1 .58C.86 .59 .86 .62 1 .63C.86 .64 .86 .67 1 .68C.86 .69 .86 .72 1 .73C.86 .74 .86 .77 1 .78C.86 .79 .86 .82 1 .83C.86 .84 .86 .87 1 .88C.86 .89 .86 .92 1 .93V1H0Z"/>
+                        </clipPath>
+                        <pattern id="floral-emboss" width="128" height="148" patternUnits="userSpaceOnUse">
+                            <g fill="none" stroke="#713641" stroke-width="1.2" opacity=".5">
+                                <path d="M64 12c-8 11-8 18 0 25 8-7 8-14 0-25Zm0 25c-15 1-22 7-23 18 11 3 19-2 23-18Zm0 0c15 1 22 7 23 18-11 3-19-2-23-18Zm0 0v28m0 0c-7 9-15 14-24 16m24-16c7 9 15 14 24 16M64 82c-14 0-22 7-24 18 12 4 20-1 24-18Zm0 0c14 0 22 7 24 18-12 4-20-1-24-18Zm0 0v26m-29-7c-8-6-15-6-21 0 4 8 11 9 21 0Zm58 0c8-6 15-6 21 0-4 8-11 9-21 0Z"/>
+                                <circle cx="64" cy="68" r="3"/>
+                                <circle cx="64" cy="108" r="2"/>
+                                <path d="M18 24c8 6 11 12 9 19m83-19c-8 6-11 12-9 19M19 130c9-7 16-8 23-3m67 3c-9-7-16-8-23-3"/>
+                            </g>
+                        </pattern>
+                    </defs>
+                </svg>
+
+                <!-- Inner letterpress card -->
                 <div class="inner-letter-preview">
-                    <span class="w-14 h-14 rounded-full border border-gold/50 flex items-center justify-center text-gold/80 shadow-inner">
-                        <i class="fa-solid fa-heart text-xl"></i>
-                    </span>
+                    <span class="uppercase tracking-[.34em] text-[9px] text-velvet-700">A private invitation</span>
+                    <span class="serif-font text-3xl sm:text-4xl mt-3 text-velvet-950">For you,</span>
+                    <span class="script-font text-4xl sm:text-5xl text-velvet-800 mt-1">with love</span>
+                    <span class="mt-4 h-px w-12 bg-gold/60"></span>
+                    <span class="serif-font italic text-sm mt-3 text-velvet-700">Aboud</span>
                 </div>
 
-                <!-- Swan Embossed Gold Wax Seal -->
-                <button type="button" class="swan-wax-seal" aria-label="Open the invitation" onclick="openEnvelope(event)">
-                    <svg class="w-8 h-8 text-velvet-950 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M13.5 3C12.12 3 11 4.12 11 5.5C11 6.55 11.65 7.45 12.57 7.82C11.16 8.5 9 10.15 9 13C9 13.5 9.1 14 9.3 14.5C8.1 14.1 6.8 14 5.5 14C4.1 14 2.8 14.3 1.6 14.8C1.2 15 1 15.4 1.1 15.8C1.3 16.2 1.7 16.4 2.1 16.3C3.2 15.8 4.3 15.5 5.5 15.5C7.2 15.5 8.8 15.9 10.2 16.7C8.8 18.1 7 19 5 19C3.9 19 2.8 18.7 1.8 18.2C1.4 18 0.9 18.2 0.7 18.6C0.5 19 0.7 19.5 1.1 19.7C2.3 20.3 3.6 20.6 5 20.6C7.6 20.6 10 19.4 11.7 17.5C13.2 18.4 15 19 17 19C19.8 19 22.3 17.8 24 15.9C23.6 15.9 23.2 15.8 22.8 15.7C21.3 17.1 19.3 18 17 18C15.3 18 13.7 17.4 12.4 16.5C14.2 14.8 15.5 12.4 15.9 9.6C16.8 9.2 17.5 8.3 17.5 7.2C17.5 5.7 16.3 4.5 14.8 4.5C14.3 4.5 13.8 4.6 13.5 4.9V3H13.5ZM14.8 6C15.5 6 16 6.5 16 7.2C16 7.9 15.5 8.4 14.8 8.4C14.1 8.4 13.6 7.9 13.6 7.2C13.6 6.5 14.1 6 14.8 6Z"/>
+                <div class="gatefold-door gatefold-left" aria-hidden="true">
+                    <svg class="gatefold-texture" viewBox="0 0 300 620" preserveAspectRatio="none">
+                        <rect width="300" height="620" fill="url(#floral-emboss)"/>
+                    </svg>
+                    <svg class="gatefold-lace" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M96 0C82 2 82 5 96 7S82 12 96 14S82 19 96 21S82 26 96 28S82 33 96 35S82 40 96 42S82 47 96 49S82 54 96 56S82 61 96 63S82 68 96 70S82 75 96 77S82 82 96 84S82 89 96 91S82 96 96 100"/>
+                    </svg>
+                </div>
+                <div class="gatefold-door gatefold-right" aria-hidden="true">
+                    <svg class="gatefold-texture" viewBox="0 0 300 620" preserveAspectRatio="none">
+                        <rect width="300" height="620" fill="url(#floral-emboss)"/>
+                    </svg>
+                    <svg class="gatefold-lace" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M96 0C82 2 82 5 96 7S82 12 96 14S82 19 96 21S82 26 96 28S82 33 96 35S82 40 96 42S82 47 96 49S82 54 96 56S82 61 96 63S82 68 96 70S82 75 96 77S82 82 96 84S82 89 96 91S82 96 96 100"/>
+                    </svg>
+                </div>
+
+                <!-- Hand-pressed antique-gold botanical seal -->
+                <button type="button" class="swan-wax-seal" aria-label="Break the seal and open the invitation" onclick="openEnvelope(event)">
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                        <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 31V12m0 10c-6 0-9-3-9-8 6 0 9 3 9 8Zm0-4c6 0 9-3 9-8-6 0-9 3-9 8Zm0 10c-4-3-7-3-10-1m10 1c4-3 7-3 10-1"/>
+                            <path d="M20 7c-2 2-2 4 0 5 2-1 2-3 0-5Zm-11 7c2-1 4 0 4 2-2 1-4 0-4-2Zm22 0c-2-1-4 0-4 2 2 1 4 0 4-2Z"/>
+                        </g>
                     </svg>
                 </button>
 
             </div>
 
-            <p class="text-stone-300 text-xs mt-6 tracking-widest uppercase animate-pulse font-medium">Tap the gold seal</p>
+            <p class="text-stone-300 text-xs mt-6 tracking-[.24em] uppercase font-medium">Break the seal to open</p>
         </div>
     </section>
 
@@ -475,9 +801,16 @@
             </h1>
 
             <p class="serif-font italic text-stone-600 text-sm sm:text-base max-w-md mx-auto mt-2">
-                I would be honored to take you out on a date in Aleppo. Please choose your favorite place, date, and time below!
+                I would be honored to take you out on a date in Aleppo[cite: 1]. Please choose your favorite place, date, and time below!
             </p>
         </header>
+
+        <div id="card-audio-bar" class="audio-bar" aria-label="Invitation soundtrack">
+            <span class="audio-vinyl" aria-hidden="true"></span>
+            <span class="uppercase tracking-[.18em] text-[9px]">A quiet overture</span>
+            <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+            <button type="button" onclick="toggleAudio()" class="text-[10px] uppercase tracking-wider hover:text-white focus:outline-none focus:ring-1 focus:ring-gold rounded px-1" aria-label="Mute or unmute invitation music">Sound</button>
+        </div>
 
         <!-- ILLUSTRATED BANNER -->
         <div class="my-6 relative rounded-xl overflow-hidden border border-gold/40 bg-velvet-50/60 p-4 text-center">
@@ -502,7 +835,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="date-type-options">
                     <button type="button" aria-pressed="true" onclick="selectDateType(this, 'Regular Date')" class="option-card selected p-4 rounded-xl text-left">
                         <span class="font-semibold text-velvet-950 block">Regular Date</span>
-                        <span class="text-xs text-stone-500">An evening out at one of the Aleppo venues</span>
+                        <span class="text-xs text-stone-500">An evening out at one of the Aleppo venues[cite: 1]</span>
                     </button>
                     <button type="button" aria-pressed="false" onclick="selectDateType(this, 'Car Date')" class="option-card p-4 rounded-xl text-left">
                         <span class="font-semibold text-velvet-950 block">Car Date</span>
@@ -521,7 +854,7 @@
                 <div class="grid grid-cols-1 gap-2.5" id="location-options">
                     
                     <!-- CC's House (Default) -->
-                    <div class="option-card selected p-3.5 rounded-xl cursor-pointer flex items-center justify-between" onclick="selectLocation(this, 'CC\'s House', 'Aleppo, Syria')">
+                    <div class="option-card selected p-3.5 rounded-xl cursor-pointer flex items-center justify-between" onclick="selectLocation(this, 'CC\'s House', 'Aleppo, Syria[cite: 1]')">
                         <div class="flex items-start space-x-3">
                             <div class="w-9 h-9 rounded-full bg-velvet-100 flex items-center justify-center text-velvet-800 shrink-0 mt-0.5">
                                 <i class="fa-solid fa-house-chimney-heart text-base"></i>
@@ -531,7 +864,7 @@
                                     <h4 class="font-semibold text-velvet-950 text-sm">CC's House</h4>
                                     <span class="bg-velvet-800 text-gold text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full border border-gold/40">Featured</span>
                                 </div>
-                                <p class="text-xs text-stone-500">Cozy private atmosphere • Aleppo, Syria</p>
+                                <p class="text-xs text-stone-500">Cozy private atmosphere • Aleppo, Syria[cite: 1]</p>
                             </div>
                         </div>
                         <div class="check-icon w-5 h-5 rounded-full bg-velvet-800 text-gold flex items-center justify-center text-xs opacity-100 transition-all">
@@ -540,7 +873,7 @@
                     </div>
 
                     <!-- Citadel View Cafe -->
-                    <div class="option-card p-3.5 rounded-xl cursor-pointer flex items-center justify-between" onclick="selectLocation(this, 'Citadel View Café', 'Al-Aziziyah, Aleppo')">
+                    <div class="option-card p-3.5 rounded-xl cursor-pointer flex items-center justify-between" onclick="selectLocation(this, 'Citadel View Café', 'Al-Aziziyah, Aleppo[cite: 1]')">
                         <div class="flex items-start space-x-3">
                             <div class="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center text-stone-600 shrink-0 mt-0.5">
                                 <i class="fa-solid fa-mug-hot text-base"></i>
@@ -556,7 +889,7 @@
                     </div>
 
                     <!-- Al-Sabil Park Promenade -->
-                    <div class="option-card p-3.5 rounded-xl cursor-pointer flex items-center justify-between" onclick="selectLocation(this, 'Al-Sabil Park Promenade', 'Al-Sabil, Aleppo')">
+                    <div class="option-card p-3.5 rounded-xl cursor-pointer flex items-center justify-between" onclick="selectLocation(this, 'Al-Sabil Park Promenade', 'Al-Sabil, Aleppo[cite: 1]')">
                         <div class="flex items-start space-x-3">
                             <div class="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center text-stone-600 shrink-0 mt-0.5">
                                 <i class="fa-solid fa-tree text-base"></i>
@@ -572,7 +905,7 @@
                     </div>
 
                     <!-- Shahba Street Bistro -->
-                    <div class="option-card p-3.5 rounded-xl cursor-pointer flex items-center justify-between" onclick="selectLocation(this, 'Shahba Street Bistro', 'Shahba St., Aleppo')">
+                    <div class="option-card p-3.5 rounded-xl cursor-pointer flex items-center justify-between" onclick="selectLocation(this, 'Shahba Street Bistro', 'Shahba St., Aleppo[cite: 1]')">
                         <div class="flex items-start space-x-3">
                             <div class="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center text-stone-600 shrink-0 mt-0.5">
                                 <i class="fa-solid fa-utensils text-base"></i>
@@ -739,6 +1072,7 @@
 
             <h3 class="script-font text-4xl text-velvet-900 mb-1">It's a Date!</h3>
             <p class="serif-font italic text-base text-stone-700">I can't wait to spend this wonderful evening with you.</p>
+            <p id="accept-sync-status" class="text-xs text-stone-600 mt-2" role="status" aria-live="polite"></p>
 
             <div class="my-5 p-4 bg-white/90 rounded-xl border border-gold/30 text-left space-y-2.5 text-xs sm:text-sm">
                 <div class="flex items-center space-x-3">
@@ -799,9 +1133,7 @@
             <h3 class="serif-font text-2xl text-stone-900 font-bold mb-1">Response Recorded</h3>
             <p class="serif-font italic text-sm text-stone-600">Thank you for letting me know. Maybe another time!</p>
 
-            <div class="my-5 p-4 bg-white/90 rounded-xl border border-stone-200 text-xs text-stone-600 italic">
-                Aboud has been notified. If you change your mind, you can reconsider anytime!
-            </div>
+            <p id="decline-sync-status" class="my-5 p-4 bg-white/90 rounded-xl border border-stone-200 text-xs text-stone-600 italic" role="status" aria-live="polite"></p>
 
             <div class="space-y-2">
                 <button onclick="closeModal('modal-decline')" class="w-full py-3 bg-stone-800 hover:bg-stone-900 text-white rounded-xl text-xs font-semibold uppercase">
@@ -968,54 +1300,46 @@
         window.selectedTime = "06:30 PM";
 
         let audioCtx = null;
+        let masterGain = null;
+        let masterGainRampStartedAt = 0;
+        let masterGainRampFrom = 0;
+        let masterGainRampTo = 0;
+        let masterGainRampDuration = 0;
         let isAudioPlaying = false;
         let pianoInterval = null;
+        let audioFadeTimeout = null;
+        let hasOpenedEnvelope = false;
 
         function initAudio() {
             if (!audioCtx) {
                 const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) throw new Error('Web Audio is not supported in this browser.');
                 audioCtx = new AudioContext();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0;
+                masterGain.connect(audioCtx.destination);
             }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            return audioCtx.state === 'suspended' ? audioCtx.resume() : Promise.resolve();
         }
 
-        // Extremely soft glass chime click sound (~0.015 volume)
-        function playChimeEffect() {
-            try {
-                initAudio();
-                const now = audioCtx.currentTime;
-                const freqs = [659.25, 880.00, 1046.50];
-
-                freqs.forEach((freq, idx) => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    const filter = audioCtx.createBiquadFilter();
-
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, now + idx * 0.04);
-
-                    filter.type = 'lowpass';
-                    filter.frequency.setValueAtTime(1000, now);
-
-                    gain.gain.setValueAtTime(0.0001, now + idx * 0.04);
-                    gain.gain.linearRampToValueAtTime(0.015, now + idx * 0.04 + 0.02);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.04 + 0.35);
-
-                    osc.connect(filter);
-                    filter.connect(gain);
-                    gain.connect(audioCtx.destination);
-
-                    osc.start(now + idx * 0.04);
-                    osc.stop(now + idx * 0.04 + 0.4);
-                });
-            } catch(e) { console.log(e); }
+        function rampMasterGain(target, duration) {
+            const now = audioCtx.currentTime;
+            const progress = masterGainRampDuration
+                ? Math.min(1, Math.max(0, (now - masterGainRampStartedAt) / masterGainRampDuration))
+                : 1;
+            const current = masterGainRampFrom + (masterGainRampTo - masterGainRampFrom) * progress;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(current, now);
+            masterGain.gain.linearRampToValueAtTime(target, now + duration);
+            masterGainRampStartedAt = now;
+            masterGainRampFrom = current;
+            masterGainRampTo = target;
+            masterGainRampDuration = duration;
         }
 
-        // Soft Quiet Ambient Piano
+        // Soft synthesized notes feed a shared gain node for smooth master fades.
         function playQuietPianoNote(freq, time, duration = 2.5) {
-            if (!audioCtx || !isAudioPlaying) return;
+            if (!audioCtx || !masterGain || !isAudioPlaying) return;
 
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
@@ -1033,18 +1357,23 @@
 
             osc.connect(filter);
             filter.connect(gain);
-            gain.connect(audioCtx.destination);
+            gain.connect(masterGain);
 
             osc.start(time);
             osc.stop(time + duration + 0.1);
         }
 
-        function startAmbientSound() {
+        async function startAmbientSound() {
             try {
-                initAudio();
-                if (isAudioPlaying) return;
+                await initAudio();
+                if (isAudioPlaying) {
+                    rampMasterGain(0.72, 0.65);
+                    return;
+                }
                 isAudioPlaying = true;
                 updateAudioIcon();
+                if (audioFadeTimeout) clearTimeout(audioFadeTimeout);
+                rampMasterGain(0.72, 1.8);
 
                 const arpeggioNotes = [
                     293.66, 369.99, 440.00, 554.37,
@@ -1054,29 +1383,46 @@
                 ];
 
                 let noteIndex = 0;
+                if (pianoInterval) clearInterval(pianoInterval);
                 pianoInterval = setInterval(() => {
                     if (!isAudioPlaying) return;
                     const now = audioCtx.currentTime;
                     playQuietPianoNote(arpeggioNotes[noteIndex], now);
                     noteIndex = (noteIndex + 1) % arpeggioNotes.length;
                 }, 900);
-
-            } catch(e) { console.log(e); }
+            } catch(error) {
+                isAudioPlaying = false;
+                updateAudioIcon();
+                console.error('Could not start invitation audio:', error);
+            }
         }
 
         function toggleAudio() {
+            if (!hasOpenedEnvelope) return;
             if (!isAudioPlaying) {
                 startAmbientSound();
-                playChimeEffect();
-            } else {
-                if (pianoInterval) clearInterval(pianoInterval);
-                isAudioPlaying = false;
-                updateAudioIcon();
+                return;
             }
+            isAudioPlaying = false;
+            updateAudioIcon();
+            rampMasterGain(0, 0.45);
+            if (audioFadeTimeout) clearTimeout(audioFadeTimeout);
+            audioFadeTimeout = setTimeout(() => {
+                if (!isAudioPlaying && pianoInterval) {
+                    clearInterval(pianoInterval);
+                    pianoInterval = null;
+                }
+            }, 500);
         }
 
         function updateAudioIcon() {
             const icon = document.getElementById('music-icon');
+            const toggle = document.getElementById('music-toggle');
+            const bar = document.getElementById('card-audio-bar');
+            const barButton = bar?.querySelector('button');
+            toggle?.setAttribute('aria-pressed', String(isAudioPlaying));
+            bar?.classList.toggle('is-playing', isAudioPlaying);
+            if (barButton) barButton.textContent = isAudioPlaying ? 'Mute' : 'Unmute';
             if (isAudioPlaying) {
                 icon.className = "fa-solid fa-volume-high text-sm text-gold";
             } else {
@@ -1092,16 +1438,17 @@
             const envelopeScreen = document.getElementById('envelope-screen');
             const mainContent = document.getElementById('main-invitation');
 
-            if (envelope.classList.contains('opened')) return;
+            if (hasOpenedEnvelope) return;
+            hasOpenedEnvelope = true;
 
-            playChimeEffect();
             startAmbientSound();
-
-            envelope.classList.add('opened');
+            document.getElementById('music-toggle').disabled = false;
+            envelope.querySelector('.swan-wax-seal').classList.add('fractured');
+            setTimeout(() => envelope.classList.add('opened'), 100);
 
             setTimeout(() => {
                 envelopeScreen.style.opacity = '0';
-                envelopeScreen.style.transform = 'translateY(-14px) scale(0.985)';
+                envelopeScreen.style.transform = 'translateY(-10px) scale(.99)';
                 
                 setTimeout(() => {
                     envelopeScreen.style.visibility = 'hidden';
@@ -1115,22 +1462,23 @@
                     setTimeout(() => {
                         mainContent.classList.remove('opacity-0');
                     }, 50);
-                }, 900);
-            }, 1050);
+                }, 700);
+            }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 2150);
         }
 
         // Toggle Host Dashboard View
         let isAdminView = false;
         function toggleAdminView() {
-            playChimeEffect();
             const main = document.getElementById('main-invitation');
             const admin = document.getElementById('admin-dashboard');
+            const envelopeScreen = document.getElementById('envelope-screen');
             const btnLabel = document.getElementById('host-btn-label');
 
             isAdminView = !isAdminView;
             if (isAdminView) {
                 main.classList.add('hidden');
                 admin.classList.remove('hidden');
+                if (!hasOpenedEnvelope) envelopeScreen.classList.add('hidden');
                 btnLabel.textContent = "Guest View";
                 
                 // Allow scrolling if envelope was still closed
@@ -1138,7 +1486,13 @@
                 document.body.classList.add('envelope-opened');
             } else {
                 admin.classList.add('hidden');
-                main.classList.remove('hidden');
+                if (hasOpenedEnvelope) {
+                    main.classList.remove('hidden');
+                } else {
+                    envelopeScreen.classList.remove('hidden');
+                    document.body.classList.remove('envelope-opened');
+                    document.body.classList.add('envelope-active');
+                }
                 btnLabel.textContent = "Host View";
             }
         }
@@ -1186,7 +1540,6 @@
 
         // Date type selection
         function selectDateType(element, dateType) {
-            playChimeEffect();
             document.querySelectorAll('#date-type-options .option-card').forEach(button => {
                 button.classList.remove('selected');
                 button.setAttribute('aria-pressed', 'false');
@@ -1257,7 +1610,6 @@
             list.appendChild(item);
             input.focus();
             document.getElementById('add-song-button').disabled = number >= 30;
-            playChimeEffect();
         }
 
         document.querySelectorAll('#song-list input[name="songs[]"]').forEach(input => {
@@ -1281,7 +1633,6 @@
 
         // Location Selection
         function selectLocation(element, name, subtitle) {
-            playChimeEffect();
             const container = document.getElementById('location-options');
             const cards = container.querySelectorAll('.option-card');
             
@@ -1307,7 +1658,6 @@
 
         // Date Selection
         function selectDate(element, dateText, dateISO) {
-            playChimeEffect();
             const container = document.getElementById('date-options');
             const buttons = container.querySelectorAll('button');
 
@@ -1322,7 +1672,6 @@
 
         // Time Selection
         function selectTime(element, timeStr) {
-            playChimeEffect();
             const container = document.getElementById('time-options');
             const buttons = container.querySelectorAll('button');
 
@@ -1406,15 +1755,23 @@
 
         // Confirm RSVP (Accept / Decline)
         async function handleResponse(accepted) {
-            playChimeEffect();
-
-            if (window.saveResponseToFirestore) {
-                try {
-                    await window.saveResponseToFirestore(accepted);
-                } catch (error) {
-                    alert('Your selection could not be sent to the host. Please try again later.');
+            let responseSynced = false;
+            let syncMessage = 'Your response could not be synced to the host. Make sure you are using the published invitation and try again.';
+            try {
+                if (typeof window.saveResponseToFirestore !== 'function') {
+                    throw new Error('Response sync is unavailable.');
                 }
+                await window.saveResponseToFirestore(accepted);
+                responseSynced = true;
+                syncMessage = 'Your response was sent to the host.';
+            } catch (error) {
+                console.error('Could not sync guest response:', error);
             }
+
+            const syncStatus = document.getElementById(accepted ? 'accept-sync-status' : 'decline-sync-status');
+            syncStatus.textContent = syncMessage;
+            syncStatus.classList.toggle('text-rose-700', !responseSynced);
+            syncStatus.classList.toggle('text-stone-600', responseSynced);
 
             if (accepted) {
                 document.getElementById('modal-date-type').textContent = window.selectedDateType;
@@ -1450,7 +1807,6 @@
         }
 
         function closeModal(id) {
-            playChimeEffect();
             const modal = document.getElementById(id);
             const card = modal.querySelector('div');
 
@@ -1501,7 +1857,7 @@
                     ctx.save();
                     ctx.translate(p.x, p.y);
                     ctx.rotate(p.angle);
-                    ctx.fillStyle = `rgba(164, 38, 61, ${p.opacity})`;
+                    ctx.fillStyle = `rgba(216, 189, 118, ${p.opacity * 0.42})`;
                     ctx.beginPath();
                     ctx.ellipse(0, 0, p.size, p.size * 1.6, 0, 0, Math.PI * 2);
                     ctx.fill();
